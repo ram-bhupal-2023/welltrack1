@@ -1,0 +1,25 @@
+<h1>Upcoming concerts</h1>
+
+@if (loading()) {
+  <p class="status">Loading events…</p>
+} @else if (error()) {
+  <p class="status status-error" role="alert">Sorry, the events couldn't be loaded. Please try again later.</p>
+} @else {
+  <ul class="event-grid">
+    @for (event of events(); track event.id) {
+      <li>
+        <a class="event-card" [routerLink]="['/events', event.id]">
+          <img [src]="event.image_url" [alt]="event.artist_name" width="600" height="400" loading="lazy" />
+          <div class="event-card-body">
+            <h2>{{ event.artist_name }}</h2>
+            <p class="venue">{{ event.venue_name }}</p>
+            <p class="date">{{ event.event_date | date: 'EEE, MMM d, y' }}</p>
+            <p class="price">{{ event.price | currency }}</p>
+          </div>
+        </a>
+      </li>
+    } @empty {
+      <li class="status">No upcoming events.</li>
+    }
+  </ul>
+}

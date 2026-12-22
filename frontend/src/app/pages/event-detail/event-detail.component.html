@@ -1,0 +1,48 @@
+<a routerLink="/" class="back-link">← Back to all events</a>
+
+@switch (state()) {
+  @case ('loading') {
+    <p class="status">Loading event…</p>
+  }
+  @case ('not-found') {
+    <div class="status">
+      <h1>Event not found</h1>
+      <p>We couldn't find that event. It may have been removed, or the link may be wrong.</p>
+      <a routerLink="/">See all events</a>
+    </div>
+  }
+  @case ('error') {
+    <p class="status status-error" role="alert">Sorry, this event couldn't be loaded. Please try again later.</p>
+  }
+  @case ('loaded') {
+    @if (event(); as event) {
+      <article class="event-detail">
+        <img [src]="event.image_url" [alt]="event.artist_name" width="600" height="400" />
+        <div class="event-info">
+          <h1>{{ event.artist_name }}</h1>
+          <dl>
+            <dt>Venue</dt>
+            <dd>{{ event.venue_name }}</dd>
+            <dt>Date</dt>
+            <dd>{{ event.event_date | date: 'EEEE, MMMM d, y' }}</dd>
+            <dt>Price</dt>
+            <dd class="price">{{ event.price | currency }}</dd>
+          </dl>
+
+          <button type="button" class="btn" (click)="addToCart()" [disabled]="adding()">
+            {{ adding() ? 'Adding…' : 'Add to Cart' }}
+          </button>
+
+          <div class="add-feedback" aria-live="polite">
+            @if (added()) {
+              <p class="message message-success">Added to cart!</p>
+            }
+            @if (addError()) {
+              <p class="message message-error" role="alert">Sorry, the ticket couldn't be added. Please try again.</p>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  }
+}
