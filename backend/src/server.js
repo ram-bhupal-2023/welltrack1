@@ -1,5 +1,6 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+require('./db'); // opens tickets.db, creates the schema and seeds it on first start
 
 const app = express();
 const PORT = process.env.PORT || 3000;
